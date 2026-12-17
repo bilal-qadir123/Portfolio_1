@@ -1,0 +1,339 @@
+/* ---------- persistent chrome (§8) ---------- */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 200;
+  transform: translate(-50%, -200%);
+}
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+}
+
+.chrome {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(16px, 2.2vw, 28px) clamp(18px, 3vw, 40px);
+  pointer-events: none;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  transition: opacity 0.4s var(--ease-flick), color 0.4s;
+}
+.chrome > * {
+  pointer-events: auto;
+}
+.chrome[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+.chrome__mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- nav pill ---------- */
+.navpill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(clamp(16px, 2.6vw, 32px) + env(safe-area-inset-bottom));
+  z-index: 100;
+  translate: -50% 0;
+  min-width: 168px;
+  overflow: hidden;
+  isolation: isolate;
+  gap: 14px;
+  transition: opacity 0.45s var(--ease-flick), translate 0.6s var(--ease-flick);
+}
+.navpill[data-hidden] {
+  opacity: 0;
+  translate: -50% 140%;
+  pointer-events: none;
+}
+.navpill[data-state="moon"] {
+  background: transparent;
+  border-color: rgba(242, 231, 214, 0.5);
+  color: var(--paper);
+}
+.navpill__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fde6a0;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.navpill[data-state="moon"] .navpill__fill {
+  background: rgba(252, 223, 163, 0.15);
+}
+.navpill__label {
+  display: inline-block;
+}
+.navpill__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.navpill__dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  display: block;
+}
+
+/* ---------- grid index ---------- */
+.grid {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow-y: auto;
+  background: rgba(213, 235, 228, 0.94);
+  color: var(--cocoa);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html.grid-open {
+  overflow: hidden;
+}
+.grid__inner {
+  width: min(960px, 100% - 32px);
+  margin: 0 auto;
+  padding: clamp(24px, 6vh, 72px) 0 120px;
+}
+.grid__profile {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(16px, 3vw, 32px);
+  align-items: center;
+  margin-bottom: clamp(24px, 4vh, 48px);
+}
+.grid__avatar {
+  width: clamp(72px, 10vw, 112px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--butter);
+  box-shadow: 0 0 0 1.5px var(--cocoa);
+}
+.grid__avatar img {
+  object-fit: cover !important;
+  object-position: 50% 30%;
+}
+.grid__avatar picture {
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+.grid__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1;
+}
+.grid__roles {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+.grid__posts {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.grid__tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.grid__tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  text-align: left;
+}
+.grid__img {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+}
+.grid__img img {
+  object-fit: cover !important;
+  transition: transform 0.6s var(--ease-flick);
+}
+.grid__tile:hover .grid__img img,
+.grid__tile:focus-visible .grid__img img {
+  transform: scale(1.04);
+}
+.grid__label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--cocoa);
+  border: 1.5px solid var(--cocoa);
+  font-size: 13px;
+  font-weight: 600;
+}
+.grid__tile[data-current]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 4px var(--butter), inset 0 0 0 5.5px var(--cocoa);
+}
+.grid__tile--info {
+  background: var(--cocoa);
+  display: grid;
+  place-items: center;
+}
+
+/* the travelling pill in flight (sticker → nav hand-off) */
+.pill-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-weight: 600;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ---------- cursor toolbox (§10.1) ---------- */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none;
+}
+html.has-cursor :is(.tool, .ae__piece, .op-carousel__track) { cursor: grab; }
+html.has-cursor :is(.tool, .ae__piece, .op-carousel__track):active { cursor: grabbing; }
+html.has-cursor :is(input, textarea) { cursor: text; }
+html.has-cursor .loupe { cursor: none; }
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  color: var(--ink, #482816);
+}
+.cursor[data-visible="1"] { opacity: 1; }
+.cursor[data-hover="native"] { opacity: 0; }
+.cursor__dot,
+.cursor__ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.cursor__dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cursor__ring::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.55;
+  transition: width 0.35s var(--ease-flick), height 0.35s var(--ease-flick), opacity 0.3s, border-radius 0.35s, background 0.35s;
+}
+.cursor[data-hover="link"] .cursor__ring::before { width: 56px; height: 56px; opacity: 0.9; }
+.cursor[data-press="1"] .cursor__ring::before { width: 30px; height: 30px; }
+.cursor__glyph {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* hero: the load lens is drawn by the feed; the ring only outlines it */
+.cursor[data-tool="lens"] .cursor__ring::before { width: 220px; height: 220px; opacity: 0.18; border-width: 1px; }
+.cursor[data-tool="lens"][data-hover="link"] .cursor__ring::before { width: 56px; height: 56px; opacity: 0.9; }
+
+/* pour: a droplet */
+.cursor[data-tool="drop"] .cursor__ring::before {
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  background: rgba(253, 230, 200, 0.25);
+  opacity: 0.9;
+}
+.cursor[data-tool="drop"] { color: #fcf5e6; }
+
+/* velvet: a glint star */
+.cursor[data-tool="glint"] { color: #f6d98a; }
+.cursor[data-tool="glint"] .cursor__glyph { opacity: 1; }
+.cursor[data-tool="glint"] .cursor__glyph::before { content: "✦"; }
+.cursor[data-tool="glint"] .cursor__ring::before { opacity: 0.35; }
+
+/* runway: ring stretches with pointer velocity (transform set in JS) */
+.cursor[data-tool="stretch"] { color: #f2e7d6; }
+
+/* clickbait: a red ▶ */
+.cursor[data-tool="play"] { color: #ff2d2d; }
+.cursor[data-tool="play"] .cursor__ring::before { background: #ff2d2d; opacity: 1; width: 44px; height: 44px; }
+.cursor[data-tool="play"] .cursor__glyph { opacity: 1; color: #fff; font-size: 16px; translate: -40% -50%; }
+.cursor[data-tool="play"] .cursor__glyph::before { content: "▶"; }
+.cursor[data-tool="play"] .cursor__dot { opacity: 0; }
+
+/* alter ego: a crayon tip */
+.cursor[data-tool="crayon"] { color: #c8102e; }
+.cursor[data-tool="crayon"] .cursor__ring::before {
+  width: 14px;
+  height: 26px;
+  border-radius: 40% 40% 4px 4px;
+  rotate: 35deg;
+  background: #c8102e;
+  border-color: #8c0b20;
+  opacity: 1;
+}
+.cursor[data-tool="crayon"] .cursor__dot { opacity: 0; }
+
+/* moonwalk + contact: a soft stage spotlight */
+.cursor[data-tool="spot"] { color: #f2e7d6; }
+.cursor[data-tool="spot"] .cursor__ring::before {
+  width: 420px;
+  height: 420px;
+  border: 0;
+  background: radial-gradient(circle, rgba(255, 238, 200, 0.14), rgba(255, 238, 200, 0) 65%);
+  opacity: 1;
+  mix-blend-mode: screen;
+}
+.cursor[data-tool="spot"][data-hover="link"] .cursor__ring::before {
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid currentColor;
+  background: none;
+}
+
+html.calm .cursor { display: none; }

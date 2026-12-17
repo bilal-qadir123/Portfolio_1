@@ -1,0 +1,519 @@
+{
+  "generated": "2026-12-12T16:46:33.994Z",
+  "images": {
+    "about/portrait": {
+      "width": 577,
+      "height": 941,
+      "variants": [
+        480,
+        577
+      ],
+      "src": "/media/about/portrait"
+    },
+    "about/exp-laptop": {
+      "width": 319,
+      "height": 275,
+      "variants": [
+        319
+      ],
+      "src": "/media/about/exp-laptop"
+    },
+    "about/exp-tower": {
+      "width": 320,
+      "height": 275,
+      "variants": [
+        320
+      ],
+      "src": "/media/about/exp-tower"
+    },
+    "about/exp-notebook": {
+      "width": 299,
+      "height": 275,
+      "variants": [
+        299
+      ],
+      "src": "/media/about/exp-notebook"
+    },
+    "remax/obsidian": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/obsidian"
+    },
+    "remax/architectural-form": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/architectural-form"
+    },
+    "remax/material-story": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/material-story"
+    },
+    "remax/curated-spaces": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/curated-spaces"
+    },
+    "remax/balance": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/balance"
+    },
+    "remax/sculpted-elegance": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/sculpted-elegance"
+    },
+    "remax/stone-detail": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/stone-detail"
+    },
+    "remax/material-harmony": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/material-harmony"
+    },
+    "remax/quiet-luxury": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/quiet-luxury"
+    },
+    "remax/walnut-table": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/walnut-table"
+    },
+    "remax/curated-interiors": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/curated-interiors"
+    },
+    "remax/chair-story": {
+      "width": 1080,
+      "height": 1920,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/remax/chair-story"
+    },
+    "remax/grid-mockup": {
+      "width": 3240,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1600
+      ],
+      "src": "/media/remax/grid-mockup"
+    },
+    "pcos/this-close": {
+      "width": 1080,
+      "height": 1080,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/pcos/this-close"
+    },
+    "pcos/aadhi-nahi": {
+      "width": 1080,
+      "height": 1080,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/pcos/aadhi-nahi"
+    },
+    "pcos/ratio-40-1": {
+      "width": 1080,
+      "height": 1080,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/pcos/ratio-40-1"
+    },
+    "trimacare/hear-before-birth": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/trimacare/hear-before-birth"
+    },
+    "trimacare/progesterone-estrogen": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/trimacare/progesterone-estrogen"
+    },
+    "trimacare/hcg": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/trimacare/hcg"
+    },
+    "beauty/sleep-deep": {
+      "width": 1024,
+      "height": 1536,
+      "variants": [
+        480,
+        960,
+        1024
+      ],
+      "src": "/media/beauty/sleep-deep"
+    },
+    "beauty/bakina": {
+      "width": 1254,
+      "height": 1254,
+      "variants": [
+        480,
+        960,
+        1254
+      ],
+      "src": "/media/beauty/bakina"
+    },
+    "beauty/base": {
+      "width": 1024,
+      "height": 1536,
+      "variants": [
+        480,
+        960,
+        1024
+      ],
+      "src": "/media/beauty/base"
+    },
+    "beauty/dot-key-bundle": {
+      "width": 1254,
+      "height": 1254,
+      "variants": [
+        480,
+        960,
+        1254
+      ],
+      "src": "/media/beauty/dot-key-bundle"
+    },
+    "beauty/dot-key-trio": {
+      "width": 1254,
+      "height": 1254,
+      "variants": [
+        480,
+        960,
+        1254
+      ],
+      "src": "/media/beauty/dot-key-trio"
+    },
+    "jewellery/zevar-mahal-box": {
+      "width": 941,
+      "height": 1672,
+      "variants": [
+        480,
+        941
+      ],
+      "src": "/media/jewellery/zevar-mahal-box"
+    },
+    "jewellery/zevar-mahal-silk": {
+      "width": 941,
+      "height": 1672,
+      "variants": [
+        480,
+        941
+      ],
+      "src": "/media/jewellery/zevar-mahal-silk"
+    },
+    "jewellery/zevar-mahal-green": {
+      "width": 1254,
+      "height": 1254,
+      "variants": [
+        480,
+        960,
+        1254
+      ],
+      "src": "/media/jewellery/zevar-mahal-green"
+    },
+    "jewellery/giva": {
+      "width": 1003,
+      "height": 1568,
+      "variants": [
+        480,
+        960,
+        1003
+      ],
+      "src": "/media/jewellery/giva"
+    },
+    "fashion/morrow-denim": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/fashion/morrow-denim"
+    },
+    "fashion/kickshift": {
+      "width": 1080,
+      "height": 1350,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/fashion/kickshift"
+    },
+    "fashion/vera-mode": {
+      "width": 1080,
+      "height": 1920,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/fashion/vera-mode"
+    },
+    "thumbnails/what-i-eat": {
+      "width": 1376,
+      "height": 768,
+      "variants": [
+        480,
+        960,
+        1376
+      ],
+      "src": "/media/thumbnails/what-i-eat"
+    },
+    "thumbnails/recipe-challenge": {
+      "width": 1376,
+      "height": 768,
+      "variants": [
+        480,
+        960,
+        1376
+      ],
+      "src": "/media/thumbnails/recipe-challenge"
+    },
+    "thumbnails/my-journey": {
+      "width": 1376,
+      "height": 768,
+      "variants": [
+        480,
+        960,
+        1376
+      ],
+      "src": "/media/thumbnails/my-journey"
+    },
+    "thumbnails/routine": {
+      "width": 1376,
+      "height": 768,
+      "variants": [
+        480,
+        960,
+        1376
+      ],
+      "src": "/media/thumbnails/routine"
+    },
+    "alter-ego/alter-ego": {
+      "width": 1084,
+      "height": 1451,
+      "variants": [
+        480,
+        960,
+        1084
+      ],
+      "src": "/media/alter-ego/alter-ego"
+    },
+    "alter-ego/hanbon-niche": {
+      "width": 896,
+      "height": 1194,
+      "variants": [
+        480,
+        896
+      ],
+      "src": "/media/alter-ego/hanbon-niche"
+    },
+    "alter-ego/kpop-scribble": {
+      "width": 1365,
+      "height": 768,
+      "variants": [
+        480,
+        960,
+        1365
+      ],
+      "src": "/media/alter-ego/kpop-scribble"
+    },
+    "alter-ego/medicine-collage": {
+      "width": 1080,
+      "height": 1084,
+      "variants": [
+        480,
+        960,
+        1080
+      ],
+      "src": "/media/alter-ego/medicine-collage"
+    },
+    "alter-ego/miss-understood": {
+      "width": 1086,
+      "height": 1448,
+      "variants": [
+        480,
+        960,
+        1086
+      ],
+      "src": "/media/alter-ego/miss-understood"
+    },
+    "alter-ego/music-star": {
+      "width": 1122,
+      "height": 1402,
+      "variants": [
+        480,
+        960,
+        1122
+      ],
+      "src": "/media/alter-ego/music-star"
+    },
+    "book/front": {
+      "width": 430,
+      "height": 612,
+      "variants": [
+        430
+      ],
+      "src": "/media/book/front"
+    },
+    "book/inner": {
+      "width": 430,
+      "height": 607,
+      "variants": [
+        430
+      ],
+      "src": "/media/book/inner"
+    },
+    "book/back": {
+      "width": 427,
+      "height": 608,
+      "variants": [
+        427
+      ],
+      "src": "/media/book/back"
+    }
+  },
+  "atlas": {
+    "grid": 8,
+    "cell": 512,
+    "count": 43,
+    "slots": [
+      "remax/obsidian",
+      "remax/architectural-form",
+      "remax/material-story",
+      "remax/curated-spaces",
+      "remax/balance",
+      "remax/sculpted-elegance",
+      "remax/stone-detail",
+      "remax/material-harmony",
+      "remax/quiet-luxury",
+      "remax/walnut-table",
+      "remax/curated-interiors",
+      "remax/chair-story",
+      "pcos/this-close",
+      "pcos/aadhi-nahi",
+      "pcos/ratio-40-1",
+      "trimacare/hear-before-birth",
+      "trimacare/progesterone-estrogen",
+      "trimacare/hcg",
+      "beauty/sleep-deep",
+      "beauty/bakina",
+      "beauty/base",
+      "beauty/dot-key-bundle",
+      "beauty/dot-key-trio",
+      "jewellery/zevar-mahal-box",
+      "jewellery/zevar-mahal-silk",
+      "jewellery/zevar-mahal-green",
+      "jewellery/giva",
+      "fashion/morrow-denim",
+      "fashion/kickshift",
+      "fashion/vera-mode",
+      "thumbnails/what-i-eat",
+      "thumbnails/recipe-challenge",
+      "thumbnails/my-journey",
+      "thumbnails/routine",
+      "alter-ego/alter-ego",
+      "alter-ego/hanbon-niche",
+      "alter-ego/kpop-scribble",
+      "alter-ego/medicine-collage",
+      "alter-ego/miss-understood",
+      "alter-ego/music-star",
+      "book/front",
+      "book/inner",
+      "book/back"
+    ]
+  }
+}

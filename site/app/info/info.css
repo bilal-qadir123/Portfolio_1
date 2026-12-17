@@ -1,0 +1,26 @@
+.info {
+  width: min(100% - 40px, 820px);
+  margin: 0 auto;
+  padding: 96px 0 120px;
+  display: grid;
+  gap: 56px;
+  background: var(--cream);
+}
+html:has(.info) body { background: var(--cream); }
+.info__head { display: grid; gap: 14px; justify-items: start; }
+.info__head .display { font-size: clamp(56px, 10vw, 120px); }
+.info__pill { rotate: -4deg; text-transform: uppercase; }
+.info__roles { font-weight: 500; }
+.info h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 14px;
+}
+.info h3 { font-size: 18px; font-weight: 600; }
+.info__list { list-style: none; display: grid; gap: 22px; }
+.info__muted { opacity: 0.7; font-size: 15px; }
+.info__stats { list-style: none; display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+.info__stats strong { font-family: var(--font-display); font-size: 32px; }
+.info__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.info__cols ul { padding-left: 1.1em; display: grid; gap: 6px; }
