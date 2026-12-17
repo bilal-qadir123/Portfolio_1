@@ -39,6 +39,15 @@ export const EASE = {
 
 export const SCRUB = { normal: 0.6, quiet: 1.2, kinetic: 0.4 } as const;
 
+/**
+ * A pinned chapter's scroll length, in % of the viewport. Phones (<768px) get about 40% less,
+ * so the feed never feels stuck under a thumb (§11). Read when the timeline is built.
+ */
+export function pinLen(pct: number) {
+  const phone = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+  return `+=${phone ? Math.round(pct * 0.6) : pct}%`;
+}
+
 /** true when the visitor asked for calm motion (OS setting or in-site toggle). */
 export function isCalm() {
   if (typeof window === "undefined") return false;
@@ -46,6 +55,24 @@ export function isCalm() {
     document.documentElement.classList.contains("calm") ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
+}
+
+export const CALM_KEY = "thumbstop-calm";
+/** the visitor's OS asks for reduced motion (the in-site toggle can't override it) */
+export const systemCalm = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Flip the in-site Calm toggle (§5.6). Motion is set up once per mount across the story, so the
+ * page reloads at the current chapter, the class already in place before first paint.
+ */
+export function setCalm(on: boolean, chapter?: string) {
+  try {
+    localStorage.setItem(CALM_KEY, on ? "on" : "off");
+  } catch {}
+  document.documentElement.classList.toggle("calm", on);
+  if (chapter && location.pathname === "/") history.replaceState(history.state, "", `#${chapter}`);
+  location.reload();
 }
 
 export const isFinePointer = () =>

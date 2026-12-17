@@ -16,6 +16,7 @@ export function GLRoot() {
     const t = detectTier();
     useStory.getState().set({ gpuTier: t });
     document.documentElement.dataset.gl = t > 0 ? "on" : "off";
+    document.documentElement.dataset.tier = String(t);
   }, []);
   useEffect(() => {
     if (tier === 0) document.documentElement.dataset.gl = "off";

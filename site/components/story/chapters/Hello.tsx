@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { site } from "@/content/site";
 import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
-import { gsap, useGSAP, isCalm } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, pinLen } from "@/lib/motion";
 import { feed } from "@/lib/feed";
 
 // Works shown on the "500+ designs" stack (DOM version; the GL stack replaces it on capable devices)
@@ -36,7 +36,7 @@ export function Hello() {
       }
 
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "+=220%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el, start: "top top", end: pinLen(220), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
         defaults: { ease: "none" },
       });
       // portrait: peel and place
@@ -51,10 +51,13 @@ export function Hello() {
       // 500+ stack builds, counter rolls in lockstep
       // with WebGL the feed's own cards fly in (FeedField convergence) and the DOM cards settle
       // under them; without it, the DOM cards drop in from above
-      const gl = () => document.documentElement.dataset.gl === "on";
-      tl.fromTo(feed, { converge: 0 }, { converge: 1, duration: 0.42 }, 0.36);
+      // only when the copy and the stack sit side by side (>900px); stacked, the flight would cross the bio
+      const side = window.matchMedia("(min-width: 901px)").matches;
+      const gl = () => side && document.documentElement.dataset.gl === "on";
+      if (side) tl.fromTo(feed, { converge: 0 }, { converge: 1, duration: 0.42 }, 0.36);
       tl.fromTo(cards,
-        { y: () => (gl() ? "0vh" : "-80vh"), x: () => (gl() ? 0 : gsap.utils.random(-200, 200)), rotate: () => (gl() ? 0 : gsap.utils.random(-40, 40)), scale: () => (gl() ? 1.04 : 1), opacity: 0 },
+        // stacked (≤900px) the stack sits below the bio, so its cards rise from below instead of falling through the text
+        { y: () => (gl() ? "0vh" : side ? "-80vh" : "35vh"), x: () => (gl() ? 0 : gsap.utils.random(side ? -200 : -40, side ? 200 : 40)), rotate: () => (gl() ? 0 : gsap.utils.random(side ? -40 : -10, side ? 40 : 10)), scale: () => (gl() ? 1.04 : 1), opacity: 0 },
         { y: 0, x: 0, rotate: (i) => ((i * 37) % 9) - 4, scale: 1, opacity: 1, duration: 0.25, stagger: 0.015 }, 0.4);
       const big = counters[0];
       const obj = { v: 0 };

@@ -92,6 +92,61 @@ function updateEnvironment(scroll: number) {
   if (Math.abs(journey - useStory.getState().journey) > 0.002) useStory.getState().set({ journey });
 }
 
+/* ---------------- keyboard: never focus something you can't see ---------------- */
+/** shown enough to read a focus ring on: rendered, mostly opaque and horizontally on screen */
+function shown(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2 || r.right <= 0 || r.left >= window.innerWidth) return false;
+  let op = 1;
+  for (let n: HTMLElement | null = el; n; n = n.parentElement) {
+    const cs = getComputedStyle(n);
+    if (cs.visibility === "hidden" || cs.display === "none") return false;
+    op *= Number(cs.opacity);
+  }
+  return op > 0.9;
+}
+/**
+ * Tab can land on a link that a pinned chapter's timeline hasn't revealed yet (or has already
+ * moved off a horizontal track). Find the first point of the pin where it is fully shown, by
+ * probing the timeline (pinned content is fixed, so only the timeline moves it), and go there.
+ */
+function revealFocus(e: FocusEvent) {
+  const el = e.target as HTMLElement;
+  const chapter = el.closest<HTMLElement>("[data-chapter]");
+  if (!chapter || el.closest("[role=dialog]")) return;
+  requestAnimationFrame(() => {
+    if (document.activeElement !== el) return;
+    const st = ScrollTrigger.getAll().find((t) => t.trigger === chapter && t.pin && t.animation);
+    if (!st || !st.animation) return;
+    const fits = () => {
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= window.innerHeight;
+    };
+    if (shown(el) && fits()) return; // already readable where it is
+    const tl = st.animation;
+    const was = tl.progress();
+    let at = -1;
+    for (let i = 0; i <= 50 && at < 0; i++) {
+      tl.progress(i / 50);
+      if (shown(el)) at = Math.min(1, i / 50 + 0.02);
+    }
+    if (at < 0) {
+      tl.progress(was);
+      return;
+    }
+    // a chapter taller than the screen hides its lower part while pinned: read it just after the pin
+    const offset = el.getBoundingClientRect().top - chapter.getBoundingClientRect().top;
+    if (offset + el.offsetHeight > window.innerHeight - 24) {
+      tl.progress(1);
+      scrollToY(st.end + offset - window.innerHeight / 2, true);
+    } else {
+      tl.progress(at);
+      scrollToY(st.start + at * (st.end - st.start), true);
+    }
+    ScrollTrigger.update();
+  });
+}
+
 export function ScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     registerGsap();
@@ -130,6 +185,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       live.pointer.moved = performance.now();
     };
     window.addEventListener("pointermove", onPointer, { passive: true });
+    document.addEventListener("focusin", revealFocus);
 
     const onRefresh = () => measureEnvs();
     ScrollTrigger.addEventListener("refresh", onRefresh);
@@ -150,6 +206,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     return () => {
       gsap.ticker.remove(tick);
       window.removeEventListener("pointermove", onPointer);
+      document.removeEventListener("focusin", revealFocus);
       window.removeEventListener("resize", onResize);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       lenis?.destroy();

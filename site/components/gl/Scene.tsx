@@ -108,7 +108,8 @@ export default function Scene({ tier }: { tier: number }) {
       <Driver tier={tier} />
       <Velvet />
       <FeedField tier={tier} />
-      <Liquid />
+      {/* tier 1 pours with the DOM curtain instead of the liquid shader (§6.5) */}
+      {tier >= 2 ? <Liquid /> : null}
       <Book tier={tier} />
       <Bubble tier={tier} />
       <Print />

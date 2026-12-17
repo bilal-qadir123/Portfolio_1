@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { site } from "@/content/site";
 import { Chapter } from "../Chapter";
-import { gsap, useGSAP, isCalm, Flip } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, Flip, pinLen } from "@/lib/motion";
 import { useStory } from "@/lib/store";
 import { feed } from "@/lib/feed";
 
@@ -25,7 +25,7 @@ export function Hero() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=150%",
+          end: pinLen(150),
           pin: true,
           scrub: calm ? true : 0.6,
           anticipatePin: 1,
@@ -81,10 +81,16 @@ export function Hero() {
     { scope: root, dependencies: [ready] },
   );
 
+  // characters grouped by word, so on phones "Made you" can break into two lines (§11)
   const words = (text: string) =>
-    text.split("").map((ch, i) => (
-      <span key={i} className="hero__char" aria-hidden="true">
-        {ch === " " ? " " : ch}
+    text.split(" ").map((word, w, all) => (
+      <span key={w} className="hero__word">
+        {word.split("").map((ch, i) => (
+          <span key={i} className="hero__char" aria-hidden="true">
+            {ch}
+          </span>
+        ))}
+        {w < all.length - 1 ? <span className="hero__char" aria-hidden="true">{" "}</span> : null}
       </span>
     ));
 

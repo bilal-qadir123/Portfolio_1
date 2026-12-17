@@ -31,6 +31,7 @@
   opacity: 0;
   pointer-events: none;
 }
+.chrome[data-hidden] > * { pointer-events: none; visibility: hidden; transition: visibility 0s 0.4s; }
 .chrome__mark {
   font-family: var(--font-display);
   font-weight: 700;
@@ -337,3 +338,36 @@ html.has-cursor .loupe { cursor: none; }
 }
 
 html.calm .cursor { display: none; }
+
+/* ---------- Calm toggle (§5.6) ---------- */
+.chrome__end {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+.chrome__calm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.chrome__calm-dot {
+  width: 22px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  position: relative;
+  flex: none;
+}
+.chrome__calm-dot::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: translate 0.25s var(--ease-flick);
+}
+.chrome__calm[aria-pressed="true"] .chrome__calm-dot::after { translate: 10px 0; }
+.chrome__calm:disabled { cursor: default; opacity: 0.85; }

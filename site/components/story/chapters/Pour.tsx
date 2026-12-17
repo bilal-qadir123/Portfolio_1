@@ -5,7 +5,7 @@ import { getProject } from "@/content/projects";
 import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
 import { OpenSet, WorkLink } from "../OpenSet";
-import { gsap, useGSAP, isCalm } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, pinLen } from "@/lib/motion";
 import { liquid, LIQUID_COLORS } from "@/lib/liquid";
 
 // order, liquid colour, backdrop word (BASE carries its own type, so no word)
@@ -47,7 +47,7 @@ export function Pour() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=450%",
+          end: pinLen(450),
           pin: true,
           scrub: 0.8,
           anticipatePin: 1,

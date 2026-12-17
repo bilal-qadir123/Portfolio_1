@@ -1,22 +1,26 @@
 // Dev helper: screenshot every chapter at several scroll offsets.
-// Usage: node scripts/shoot.mjs [baseUrl] [outDir] [--mobile] [--calm]
+// Usage: node scripts/shoot.mjs [baseUrl] [outDir] [--mobile | --tablet | --tablet-land] [--calm] [--only=id,id] [--fracs=0.9,1,1.1]
+// (fracs > 1 shoot past a pinned chapter's end, in units of its pin length)
 import { chromium } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
 const base = process.argv[2] ?? "http://localhost:4173";
 const out = process.argv[3] ?? "shots";
 const mobile = process.argv.includes("--mobile");
+const tablet = process.argv.includes("--tablet");
+const tabletLand = process.argv.includes("--tablet-land");
+const touch = mobile || tablet || tabletLand;
 const calm = process.argv.includes("--calm");
 await mkdir(out, { recursive: true });
 
 // new headless mode with the real GPU, so the WebGL layer renders as it would for a visitor
 const browser = await chromium.launch({ channel: "chromium", args: ["--enable-gpu", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
 const page = await browser.newPage({
-  viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+  viewport: mobile ? { width: 390, height: 844 } : tablet ? { width: 820, height: 1180 } : tabletLand ? { width: 1180, height: 820 } : { width: 1440, height: 900 },
   deviceScaleFactor: 1,
   reducedMotion: calm ? "reduce" : "no-preference",
-  hasTouch: mobile,
-  isMobile: mobile,
+  hasTouch: touch,
+  isMobile: touch,
 });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
@@ -42,7 +46,8 @@ const chapters = await page.evaluate(() => {
 let n = 2;
 for (const c of chapters) {
   if (only && !only.includes(c.id)) continue;
-  const fracs = c.end - c.start > 950 ? [0.05, 0.3, 0.55, 0.8] : [1];
+  const custom = process.argv.find((a) => a.startsWith("--fracs="))?.slice(8)?.split(",").map(Number);
+  const fracs = custom ?? (c.end - c.start > 950 ? [0.05, 0.3, 0.55, 0.8] : [1]);
   for (const f of fracs) {
     const y = c.start + (c.end - c.start) * f;
     await page.evaluate((y) => window.scrollTo(0, y), y);

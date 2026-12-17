@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { Chapter } from "../Chapter";
 import { gsap, useGSAP, isCalm } from "@/lib/motion";
 import { scrollToY, getLenis } from "@/lib/scroll";
+import { feed } from "@/lib/feed";
 
 /** 14 · All caught up — screens switch off, the moon becomes the email pill (§3.2). */
 export function CaughtUp() {
@@ -17,12 +18,20 @@ export function CaughtUp() {
       await navigator.clipboard.writeText(c.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
+      // the pill squishes as it swaps to "Copied ✓"
+      const btn = root.current?.querySelector(".cu__email");
+      if (btn && !isCalm()) gsap.fromTo(btn, { scaleX: 1.08, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "back.out(3)" });
     } catch {
       location.href = `mailto:${c.email}`;
     }
   };
 
   const rewind = () => {
+    // the whole story rewinds in a 1.6s feed rush: the skeletons accelerate, then brake at the top
+    if (!isCalm())
+      gsap.timeline()
+        .to(feed, { rush: 1, duration: 0.6, ease: "power3.in" })
+        .to(feed, { rush: 0, duration: 0.6, ease: "brake" }, 1.0);
     const lenis = getLenis();
     if (lenis) lenis.scrollTo(0, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
     else scrollToY(0);
@@ -74,13 +83,17 @@ export function CaughtUp() {
       </p>
       <h2 id="contact-title" className="cu__title shout" aria-label={c.headline}>
         {c.headline.split(" ").map((word, w) => (
-          <span key={w} className="cu__word" aria-hidden="true">
-            {word.split("").map((ch, i) => (
-              <span key={i} className="cu__char">
-                {ch}
-              </span>
-            ))}{" "}
-          </span>
+          // the space sits between the word boxes, so the headline can wrap there
+          <Fragment key={w}>
+            {w > 0 ? " " : null}
+            <span className="cu__word" aria-hidden="true">
+              {word.split("").map((ch, i) => (
+                <span key={i} className="cu__char">
+                  {ch}
+                </span>
+              ))}
+            </span>
+          </Fragment>
         ))}
       </h2>
       <div className="cu__cta">

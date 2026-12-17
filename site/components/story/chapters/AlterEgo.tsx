@@ -6,7 +6,7 @@ import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
 import { OpenSet } from "../OpenSet";
 import { openProject } from "@/components/viewer/ViewerOverlay";
-import { gsap, useGSAP, isCalm, Draggable, isFinePointer, useClientFlag } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, Draggable, isFinePointer, useClientFlag, pinLen } from "@/lib/motion";
 import { onTick } from "@/lib/scroll";
 import { live, useStory } from "@/lib/store";
 import { Crayon } from "@/components/ui/Crayon";
@@ -51,7 +51,7 @@ export function AlterEgo() {
       if (isCalm()) return;
 
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "+=350%", pin: true, scrub: 0.6, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: "top top", end: pinLen(350), pin: true, scrub: 0.6, anticipatePin: 1 },
         defaults: { ease: "none" },
       });
       rows.forEach((r, i) => tl.fromTo(r, { xPercent: i % 2 ? -30 : 0 }, { xPercent: i % 2 ? 0 : -30, duration: 1 }, 0));
@@ -74,7 +74,7 @@ export function AlterEgo() {
           zIndexBoost: true,
           onPress() { gsap.to(this.target, { scale: 1.03, boxShadow: "0 30px 60px -10px rgba(0,0,0,.55)", duration: 0.2 }); },
           onRelease() { gsap.to(this.target, { scale: 1, boxShadow: "0 14px 30px -10px rgba(0,0,0,.45)", duration: 0.4 }); },
-          onClick() { openProject("alter-ego"); },
+          onClick() { openProject("alter-ego", this.target as HTMLElement); },
         });
       }
       return () => {

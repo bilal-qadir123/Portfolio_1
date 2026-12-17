@@ -5,7 +5,7 @@ import { getProject } from "@/content/projects";
 import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
 import { OpenSet, WorkLink } from "../OpenSet";
-import { gsap, useGSAP, isCalm } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, pinLen } from "@/lib/motion";
 import { velvet as glVelvet } from "@/lib/velvet";
 import { Glints } from "@/components/ui/Glints";
 
@@ -29,7 +29,7 @@ export function Velvet() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=300%",
+          end: pinLen(300),
           pin: true,
           scrub: 1,
           anticipatePin: 1,

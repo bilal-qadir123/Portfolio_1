@@ -49,9 +49,15 @@ const personJsonLd = {
   sameAs: [site.contact.linkedin],
 };
 
+const prePaint = `try{var d=document.documentElement;if(localStorage.getItem("thumbstop-calm")==="on")d.classList.add("calm");if(localStorage.getItem("thumbstop-theme")==="alter")d.dataset.theme="alter"}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${poppins.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${poppins.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        {/* saved Calm and theme choices apply before first paint, so nothing moves or flashes first */}
+        <script dangerouslySetInnerHTML={{ __html: prePaint }} />
+      </head>
       <body>
         <script
           type="application/ld+json"

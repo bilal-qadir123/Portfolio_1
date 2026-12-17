@@ -284,10 +284,12 @@ export function FeedField({ tier }: { tier: number }) {
     const scroll = live.scroll;
     const dScroll = s.lastScroll < 0 ? 0 : scroll - s.lastScroll;
     s.lastScroll = scroll;
-    if (!calm) s.offset += (40 + feed.rush * 3200) * step + dScroll * 0.6;
+    // tier 1 keeps a static field: it still drifts with the page, but never rushes or stretches (§6.5)
+    const rush = tier >= 2 ? feed.rush : 0;
+    if (!calm) s.offset += (40 + rush * 3200) * step + dScroll * 0.6;
     u.uOffset.value = s.offset;
     u.uVel.value = calm ? 0 : live.velocity;
-    u.uRush.value = calm ? 0 : feed.rush;
+    u.uRush.value = calm ? 0 : rush;
     u.uTime.value += calm ? 0 : step;
     u.uCols.value = cols;
     u.uPitch.value = pitch;

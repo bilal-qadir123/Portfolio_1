@@ -4,13 +4,13 @@ import { useRef } from "react";
 import { site } from "@/content/site";
 import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
-import { gsap, useGSAP, isCalm, Draggable, isFinePointer } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, Draggable, isFinePointer, pinLen } from "@/lib/motion";
 import { Pendulum } from "@/lib/physics";
 import { onTick } from "@/lib/scroll";
 import { live } from "@/lib/store";
 
 const TOOL_COLORS: Record<string, [string, string]> = {
-  Canva: ["#7d2ae8", "#00c4cc"],
+  Canva: ["#7d2ae8", "#ffffff"], // white wordmark, as Canva's own (5.6:1)
   Photoshop: ["#001e36", "#31a8ff"],
   Illustrator: ["#330000", "#ff9a00"],
   Figma: ["#1e1e1e", "#a259ff"],
@@ -51,7 +51,7 @@ export function Pinboard() {
       cards.forEach((c) => c.addEventListener("pointermove", onMove));
 
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "+=180%", pin: true, scrub: 0.6, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: "top top", end: pinLen(180), pin: true, scrub: 0.6, anticipatePin: 1 },
         defaults: { ease: "none" },
       });
       tl.fromTo(cards, { y: "-110vh" }, { y: 0, duration: 0.22, stagger: 0.03, ease: "power2.out" }, 0)

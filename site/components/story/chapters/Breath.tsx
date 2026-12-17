@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Chapter } from "../Chapter";
-import { gsap, useGSAP, isCalm } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, pinLen } from "@/lib/motion";
 import { feed } from "@/lib/feed";
 
 /** 04 · Breath — "Selected work": letters travel at their own speeds and lock at the centre (§3.2). */
@@ -14,7 +14,7 @@ export function Breath() {
       const el = root.current!;
       const letters = el.querySelectorAll<HTMLElement>(".breath__l");
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "+=100%", pin: true, scrub: 0.6 },
+        scrollTrigger: { trigger: el, start: "top top", end: pinLen(100), pin: true, scrub: 0.6 },
         defaults: { ease: "none" },
       });
       // seeded offsets so it is the same every visit

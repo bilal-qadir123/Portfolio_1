@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { media } from "@/content/projects";
 import { isCalm } from "@/lib/motion";
 import { onTick } from "@/lib/scroll";
+import { useStory } from "@/lib/store";
 
 type Spark = { x: number; y: number; life: number; size: number };
 
@@ -15,9 +16,11 @@ type Spark = { x: number; y: number; life: number; size: number };
 export function Glints({ k, children }: { k: string; children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const cvs = useRef<HTMLCanvasElement>(null);
+  const tier = useStory((s) => s.gpuTier);
 
   useEffect(() => {
-    if (isCalm()) return;
+    // weak devices skip glints (§6.5); wait until the tier is known
+    if (isCalm() || tier === -1 || tier === 1) return;
     const w = wrap.current!;
     const c = cvs.current!;
     const ctx = c.getContext("2d")!;
@@ -101,7 +104,7 @@ export function Glints({ k, children }: { k: string; children: ReactNode }) {
       w.removeEventListener("pointerleave", leave);
       w.removeEventListener("pointerdown", move);
     };
-  }, [k]);
+  }, [k, tier]);
 
   return (
     <div className="glints" ref={wrap}>

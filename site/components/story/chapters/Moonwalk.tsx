@@ -5,7 +5,7 @@ import { getProject } from "@/content/projects";
 import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
 import { OpenSet } from "../OpenSet";
-import { gsap, useGSAP, isCalm, isFinePointer, ScrollTrigger } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, isFinePointer, ScrollTrigger, pinLen } from "@/lib/motion";
 import { useStory } from "@/lib/store";
 import { Stars } from "@/components/ui/Stars";
 import { print } from "@/lib/print";
@@ -45,7 +45,7 @@ export function Moonwalk() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=350%",
+          end: pinLen(350),
           pin: true,
           scrub: 1,
           anticipatePin: 1,
@@ -53,6 +53,11 @@ export function Moonwalk() {
         },
         defaults: { ease: "none" },
       });
+      // ≤900px the book stays closed — its open spread is twice as wide as the screen allows —
+      // and simply flips from front to back (§3.2 mobile)
+      if (window.matchMedia("(min-width: 901px)").matches)
+        tl.to(cover, { rotateY: -170, duration: 0.25, ease: "sine.inOut" }, 0.4)
+          .to(cover, { rotateY: 0, duration: 0.1, ease: "sine.inOut" }, 0.66);
       // the pill floats up and rounds into the moon
       tl.fromTo(
         el.querySelector(".mw__moon"),
@@ -61,8 +66,6 @@ export function Moonwalk() {
         0,
       );
       tl.fromTo(book, { y: "-70vh", rotateX: 30, opacity: 0 }, { y: 0, rotateX: 8, opacity: 1, duration: 0.25, ease: "power2.out" }, 0.1)
-        .to(cover, { rotateY: -170, duration: 0.25, ease: "sine.inOut" }, 0.4)
-        .to(cover, { rotateY: 0, duration: 0.1, ease: "sine.inOut" }, 0.66)
         .to(book, { rotateY: 180, duration: 0.18, ease: "sine.inOut" }, 0.68)
         .to(book, { y: "70vh", opacity: 0, duration: 0.12, ease: "power2.in" }, 0.88)
         .fromTo(el.querySelector(".mw__copy"), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.2)

@@ -5,7 +5,7 @@ import { getProject } from "@/content/projects";
 import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
 import { OpenSet, WorkLink } from "../OpenSet";
-import { gsap, useGSAP, isCalm, isFinePointer } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, isFinePointer, pinLen } from "@/lib/motion";
 import { bubble as glBubble } from "@/lib/bubble";
 import { Spring } from "@/lib/physics";
 import { onTick } from "@/lib/scroll";
@@ -42,7 +42,7 @@ export function BeforeBirth() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=250%",
+          end: pinLen(250),
           pin: true,
           scrub: 0.8,
           anticipatePin: 1,

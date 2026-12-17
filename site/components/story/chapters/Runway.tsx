@@ -5,7 +5,7 @@ import { getProject } from "@/content/projects";
 import { Chapter } from "../Chapter";
 import { Picture } from "@/components/media/Picture";
 import { OpenSet, WorkLink } from "../OpenSet";
-import { gsap, useGSAP, isCalm, isFinePointer } from "@/lib/motion";
+import { gsap, useGSAP, isCalm, isFinePointer, pinLen } from "@/lib/motion";
 import { onTick } from "@/lib/scroll";
 import { live } from "@/lib/store";
 
@@ -35,12 +35,33 @@ export function Runway() {
 
       const dist = () => track.scrollWidth - window.innerWidth;
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "+=400%", pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el, start: "top top", end: pinLen(400), pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true },
         defaults: { ease: "none" },
       });
-      tl.to(track, { x: () => -dist(), duration: 1 }, 0);
-      words.forEach((w, i) => tl.fromTo(w, { x: "40vw" }, { x: () => `${-POSTERS[i].speed * 60}vw`, duration: 1 }, 0));
+      tl.to(track, { x: () => -dist(), duration: 0.84 }, 0);
+      words.forEach((w, i) => tl.fromTo(w, { x: "40vw" }, { x: () => `${-POSTERS[i].speed * 60}vw`, duration: 0.84 }, 0));
       tl.fromTo(el.querySelector(".rw__streaks"), { backgroundPositionX: "0vw" }, { backgroundPositionX: "-160vw", duration: 1 }, 0);
+
+      // exit: Véra Mode's red "Shop now" button turns into a ▶ and grows until it fills the screen
+      const btn = el.querySelector<HTMLElement>(".rw__btn")!;
+      const cover = () => {
+        // scale at which the button's box covers every corner of the viewport from where it sits
+        // at the end of the track (layout box + the track's final offset)
+        const w = btn.offsetWidth;
+        const h = btn.offsetHeight;
+        const end = el.querySelector<HTMLElement>(".rw__end")!;
+        const cx = end.offsetLeft + end.offsetWidth / 2 - dist();
+        const cy = window.innerHeight / 2;
+        const dx = Math.max(cx, window.innerWidth - cx);
+        const dy = Math.max(cy, window.innerHeight - cy);
+        return 1.15 * Math.max((2 * dx) / w, (2 * dy) / h);
+      };
+      tl.fromTo(btn, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.06, ease: "back.out(2)" }, 0.74)
+        .to(btn.querySelector(".rw__btn-label"), { opacity: 0, y: -10, duration: 0.03 }, 0.86)
+        .fromTo(btn.querySelector(".rw__btn-play"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.04, ease: "back.out(2.2)" }, 0.87)
+        .to(btn, { borderRadius: "28px", duration: 0.03 }, 0.87)
+        .to(btn, { scale: () => cover(), duration: 0.11, ease: "power2.in" }, 0.89)
+        .to(btn.querySelector(".rw__btn-play"), { opacity: 0, duration: 0.03 }, 0.97);
 
       // skew with velocity (±6°), 3D tilt toward the pointer on hover
       const skew = gsap.quickTo(posters, "skewX", { duration: 0.5, ease: "power3.out" });
@@ -90,7 +111,10 @@ export function Runway() {
           </div>
         ))}
         <div className="rw__end" aria-hidden="true">
-          <span className="rw__play">▶</span>
+          <span className="rw__btn">
+            <span className="rw__btn-label">Shop now</span>
+            <span className="rw__btn-play">{"\u25B6\uFE0E"}</span>
+          </span>
         </div>
       </div>
     </Chapter>
